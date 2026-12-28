@@ -2,15 +2,15 @@
 
 My Identity Directory
 
-匿名Passkey認証と、招待による案件の共有を検証するPoC
+匿名Passkey認証と、招待による案件の共有を検証するPoC。
 
 - 現在はPoC段階で、本番運用は想定していない
 - 本番公開前に必要な対策は [SECURITY.md](SECURITY.md) の「本番公開前の要件」を参照
 
 ## 概要と設計思想
 
-従来のCRMは氏名・メールアドレス・電話番号・所属企業などの顧客属性を中心に作られる
-myidは匿名の個人IDと案件IDを中心に設計し、必要な情報を必要な主体だけが持つ業務基盤を目指す
+従来のCRMは氏名・メールアドレス・電話番号・所属企業などの顧客属性を中心に作られる。
+myidは匿名の個人IDと案件IDを中心に設計し、必要な情報を必要な主体だけが持つ業務基盤を目指す。
 
 - 取得しない
   - 氏名・メールアドレス・電話番号・所属組織を登録に使わない
@@ -94,7 +94,7 @@ myidは匿名の個人IDと案件IDを中心に設計し、必要な情報を必
 npm ci
 ```
 
-`embedded-postgres` のpostinstallスクリプト（symlinkの復元）は `package.json` の `allowScripts` で許可している
+`embedded-postgres` のpostinstallスクリプト（symlinkの復元）は `package.json` の `allowScripts` で許可している。
 
 ## 起動
 
@@ -126,7 +126,7 @@ DATABASE_URL=postgres://... ORIGIN=http://localhost:3000 SESSION_SECRET=$(openss
 | `TRUST_PROXY` | TLS終端するリバースプロキシの背後で `true` |
 | `HOST` / `PORT` | 待ち受けアドレス（既定 `127.0.0.1:3000`） |
 
-`NODE_ENV=production` では https の `ORIGIN` とSecure Cookieを必須にする
+`NODE_ENV=production` では https の `ORIGIN` とSecure Cookieを必須にする。
 
 ### Docker Compose
 
@@ -142,8 +142,8 @@ docker compose up --build
 
 ## 操作方法
 
-ブラウザで `http://localhost:3000` を開く
-`localhost` はhttpでもWebAuthnを利用できる
+ブラウザで `http://localhost:3000` を開く。
+`localhost` はhttpでもWebAuthnを利用できる。
 
 1. アカウント作成
    - 「識別名」に任意の名前を入れて「新規アカウント作成」を押す
@@ -216,18 +216,18 @@ npm run check       # 上記すべて
 
 ## 今後の開発方針
 
-将来構想であり、いずれも未実装
+将来構想であり、いずれも未実装。
 
 - Phase 2: 案件に紐付く製品・注文・契約、契約主体の管理、案件管理者の正当性確認と管理責任の移譲、データ保持・削除ポリシー
 - Phase 3: Chatwootによる問い合わせ対応（会話原文は複製せず、共有すべき事実だけを案件へ反映）
 - Phase 4: 配送・施工業者への直接情報連携（住所などを自社サーバーに通さない）
 - Phase 5: 案件イベントの集計・分析（個人情報の長期蓄積を前提にしない）
 
-設計上の方針は [ARCHITECTURE.md](ARCHITECTURE.md) の「将来の拡張方針」を参照
+設計上の方針は [ARCHITECTURE.md](ARCHITECTURE.md) の「将来の拡張方針」を参照。
 
 ## ライセンス
 
-未定（LICENSEファイルなし）
+未定（LICENSEファイルなし）。
 
 - ライセンスが付くまでは、GitHub利用規約で認められる範囲（閲覧・フォーク）を除き、複製・改変・再配布は許諾されていない
 - 依存パッケージはMIT・Apache-2.0・BSD・ISC・0BSDで、いずれも再配布時は著作権表示とライセンス文の同梱が必要
